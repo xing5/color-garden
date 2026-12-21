@@ -6,7 +6,9 @@ A color playground for little hands. Tap one paint friend for each scoop. Try tw
 
 ## Play
 
-Open [index.html](index.html) in a recent browser. The game, drawings, typeface, and sounds are bundled in this one file. It also works offline.
+[Play Color Garden online](https://play.xingwu.me/color-garden) in a recent browser.
+
+For offline play, open [index.html](index.html) on GitHub, choose **Download raw file**, then open the saved file in your browser. It includes the entire game, illustrations, typeface, and sounds.
 
 - **Just mix** keeps the bowl between experiments. Add as many scoops as you like. Eight drops equal one scoop. Tap any ingredient to remove it, or use Undo to reverse a change, even after emptying the bowl. Tap the big paint friend for a plain swatch.
 - **My garden** keeps each new shade you plant and remembers its recipe. A flower can lend one scoop or drop to another mixture without disappearing. You can also reopen its full recipe or paint with it.
