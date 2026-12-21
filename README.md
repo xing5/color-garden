@@ -38,4 +38,18 @@ node --test tests/colors.test.cjs
 
 The optional [browser checks](tests/browser.cjs) use Playwright and Chromium. They create sample pictures and use a simulated camera. With Playwright available, run `node --test tests/browser.cjs`. Set `BROWSER_PATH` to select a Chromium executable, or `GAME_URL` to test a running local preview instead of the standalone file.
 
-The static site needs only the generated `index.html`. The bundled Fredoka font includes its [SIL Open Font License](src/fonts/OFL.txt).
+The standalone game needs only the generated `index.html`. The bundled Fredoka font includes its [SIL Open Font License](src/fonts/OFL.txt).
+
+## Cloudflare Pages
+
+The shared play site has a game picker at `/` and Color Garden at `/color-garden`. The standalone game at the repository root still works on GitHub Pages.
+
+```sh
+node build.mjs --check
+node pages/build.mjs
+npx wrangler pages dev dist
+```
+
+The Pages build command is `node build.mjs --check && node pages/build.mjs`. Publish only `dist` to the Pages project for `play.xingwu.me`. Each deployment replaces the full site, so include the complete catalog. The game uses its own storage prefix. A different hostname starts a separate collection.
+
+Add another standalone HTML game by putting its file in the repository, adding an SVG cover to `pages/covers/`, and adding an entry to [pages/games.json](pages/games.json). The game path is relative to the repository root, the cover is relative to `pages/`, and the slug becomes the public path. Give each game a unique browser storage prefix. Rebuild to generate the picker, the game files and the redirects.
