@@ -1,5 +1,7 @@
 # Color Garden
 
+[Play Color Garden](https://play.xingwu.me/color-garden) · [All games](https://play.xingwu.me/)
+
 A color playground for little hands. Tap one paint friend for each scoop. Try two blues and one green, tap **Mix it!**, then add a tiny drop of black. Tap the little **Before** friend to see the two shades side by side. Undo brings the first shade back.
 
 ## Play
@@ -50,6 +52,13 @@ node pages/build.mjs
 npx wrangler pages dev dist
 ```
 
-The Pages build command is `node build.mjs --check && node pages/build.mjs`. Publish only `dist` to the Pages project for `play.xingwu.me`. Each deployment replaces the full site, so include the complete catalog. The game uses its own storage prefix. A different hostname starts a separate collection.
+The Cloudflare Pages project `xingwu-play` uses direct uploads. Pushing to GitHub updates the original GitHub Pages site. To publish the tested catalog on `play.xingwu.me`, run the following from the repository root after signing in to Wrangler.
+
+```sh
+node build.mjs --check && node pages/build.mjs
+npx wrangler pages deploy dist --project-name xingwu-play --branch main
+```
+
+Each deployment replaces the full site, so include the complete catalog. Keep `no-transform` in [the Pages headers](pages/_headers) to prevent Cloudflare from inserting analytics scripts. The game uses its own storage prefix. A different hostname starts a separate collection.
 
 Add another standalone HTML game by putting its file in the repository, adding an SVG cover to `pages/covers/`, and adding an entry to [pages/games.json](pages/games.json). The game path is relative to the repository root, the cover is relative to `pages/`, and the slug becomes the public path. Give each game a unique browser storage prefix. Rebuild to generate the picker, the game files and the redirects.
